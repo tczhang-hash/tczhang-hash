@@ -1,25 +1,29 @@
 # Tiancheng Zhang
 
-**Head of Engineering at Galasail Labs** · Data platforms, retrieval and evaluation
+**Head of Engineering at Galasail Labs** · Data platforms and machine learning systems
 
-I built our data governance and marketing platforms from the ground up. I also designed our AWS storage and annotation workflows. My independent projects explore how to spot errors in search results, data pipelines and the metrics we use to evaluate them.
+I lead engineering for the data platform that takes datasets from collection through processing, annotation and delivery to customers. I built our data governance and marketing platforms from scratch and designed our AWS workflows for data storage and annotation.
 
-[Interactive portfolio](https://tczhang-hash.github.io/) · [LinkedIn](https://www.linkedin.com/in/tiancheng-zhang-8b0004290/)
+[Portfolio](https://tczhang-hash.github.io/) · [LinkedIn](https://www.linkedin.com/in/tiancheng-zhang-8b0004290/) · Shenzhen, UTC+8 · English and Mandarin
 
-## What happens when two search engines disagree?
+## Can a completed export still be missing a record?
 
-An English question about drinking water has a Spanish answer. Dense search puts it first. Combining rankings pushes it out of the top three. I built a small benchmark to trace exactly where the answer went.
+Yes. With SQLite autocommit enabled, a failed insert left a four-record export marked complete with only three records on disk. The next run made **zero requests**. I fixed it by committing each page and its cursor in one transaction. The regression tests inject a failure before each insert across four page sizes and two transaction modes.
 
-[![Six-language benchmark. Mean nDCG at three was 0.440 for BM25, 0.952 for dense retrieval and 0.534 for rank fusion.](./comparison.svg)](https://tczhang-hash.github.io/#retrieval)
+[Try the failure simulator](https://tczhang-hash.github.io/checkpoint.html) · [Inspect the fix](https://github.com/tczhang-hash/resumable-graphql-export/blob/main/export_products.py) · [Run the tests](https://github.com/tczhang-hash/resumable-graphql-export#reproduce-the-failure)
 
-[Inspect every query](https://tczhang-hash.github.io/#retrieval) · [Reproduce the CPU benchmark](https://github.com/tczhang-hash/multilingual-channel-retrieval)
+## What gets lost when search rankings are combined?
 
-## More projects
+In a benchmark I built, dense search found a Spanish answer to an English question about drinking water. Reciprocal rank fusion dropped it from the top three. Across 18 synthetic queries in six languages, fusion reduced nDCG@3 on 17 queries and tied on one. This small fixture lets you trace the failure to individual documents.
 
-| Project | What you can try |
-| --- | --- |
-| [Resumable GraphQL export](https://github.com/tczhang-hash/resumable-graphql-export) | Stop a Python worker halfway through a page. Reopen SQLite and check that the rows and cursor recover together. |
-| [The 311 clock](https://tczhang-hash.github.io/311.html) | Change the cutoff for 4,321 San Francisco reports and see how many cases remain open. |
-| [Power below zero](https://tczhang-hash.github.io/prices.html) | Compare 2,160 wholesale electricity prices across two daily windows in South Australia. |
+[![Mean nDCG at three. BM25 0.440, dense retrieval 0.952, rank fusion 0.534.](./comparison.svg)](https://tczhang-hash.github.io/#retrieval)
 
-I studied statistics at Columbia and applied mathematics at Ohio State. I work in English and Mandarin.
+[Inspect the rankings](https://tczhang-hash.github.io/#retrieval) · [Reproduce the CPU benchmark](https://github.com/tczhang-hash/multilingual-channel-retrieval)
+
+## More work
+
+- [GPU rendering in Blender](https://github.com/Radioactive-piece/SupremeBlendLuxCore/pull/4) · Submitted a viewport patch and checked a 31-pixel shift in a headless NVIDIA L4 benchmark using object IDs.
+- [The 311 clock](https://tczhang-hash.github.io/311.html) · Change the cutoff for 4,321 San Francisco service requests and see how many remain open.
+- [Power below zero](https://tczhang-hash.github.io/prices.html) · Compare 2,160 wholesale electricity price observations in South Australia across two daily windows.
+
+M.A. in Statistics, Columbia University · B.S. in Honors Applied Mathematics, The Ohio State University
