@@ -2,9 +2,17 @@
 
 **Head of Engineering at Galasail Labs** · Data platforms and machine learning systems
 
-I lead engineering for the data platform that takes datasets from collection through processing, annotation and delivery to customers. I built our data governance and marketing platforms from scratch and designed our AWS workflows for data storage and annotation.
+I lead engineering for the [Cortix AI](https://getcortix.ai/product) data platform, from collection and processing through annotation and customer delivery. I built our data governance and marketing platforms from scratch and designed our AWS workflows for data storage and annotation.
 
 [Portfolio](https://tczhang-hash.github.io/) · [LinkedIn](https://www.linkedin.com/in/tiancheng-zhang-8b0004290/) · Shenzhen, UTC+8 · English and Mandarin
+
+## What happens when a frame falls between two actions?
+
+In a stereo video release, our team checked **165,420 frame records across 40 camera streams**. We kept 95 rows blank because they fell outside the shared interval. Rounding the clocks independently would have changed the assigned action on 97 frames.
+
+[Move a frame across the boundary](https://tczhang-hash.github.io/pipeline.html#sync) · [Verify a live download](https://tczhang-hash.github.io/pipeline.html#delivery) · [Run the Python checks](https://github.com/tczhang-hash/tczhang-hash.github.io/blob/main/release_checks.py)
+
+The [engineering notes](https://tczhang-hash.github.io/pipeline.html) separate internal release measurements from a controlled upload benchmark and a live test against a public file.
 
 ## Can a completed export still be missing a record?
 
